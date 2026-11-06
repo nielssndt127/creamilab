@@ -1,0 +1,23 @@
+CreamiLab is the ultimate companion app for Ninja Creami owners. Type any flavor idea in plain English and watch AI instantly parse it into a complete, perfectly balanced ingredient list — ready to spin.
+
+SMART RECIPE BUILDER
+• Type "high-protein mango peanut butter chunk" and get a fully parsed ingredient list in seconds
+• Supports 15+ flavor bases and dozens of mix-in keywords
+• Adjust every ingredient volume with a tap using the built-in stepper
+
+5 CREAMI MODES
+• Ice Cream, Sorbet, Gelato, Smoothie Bowl, and Frozen Yogurt
+• Toggle multiple modes for one batch — great for experimenting
+
+LIVE PINT FILL MONITOR
+• Beautiful geometric cup visualization shows your exact fill level in real time
+• Choose between Standard (473ml) and Deluxe (710ml) pint sizes
+• Automatic amber overflow warning when ingredients exceed your pint size
+• Color-coded layers for Liquid Base, Fat Content, Sweetener, and Mix-ins
+
+RECIPE HISTORY
+• Save unlimited recipes with one tap
+• Browse your full recipe history any time
+• Every saved recipe stores the flavor, mode, ingredient list, and pint volume
+
+Designed for iOS with a warm, playful aesthetic — CreamiLab feels as good as the desserts it helps you make.

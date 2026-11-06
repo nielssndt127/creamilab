@@ -1,0 +1,14 @@
+{
+  "appId": "com.nielsschnadt.creamilab",
+  "appName": "CreamiLab",
+  "webDir": "dist",
+  "ios": {
+    "scheme": "CreamiLab",
+    "contentInset": "automatic"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 0
+    }
+  }
+}

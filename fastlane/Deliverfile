@@ -1,0 +1,26 @@
+app_identifier "com.nielsschnadt.creamilab"
+username "niels.schnadt@gmail.com"
+
+# Metadata
+name({ "en-US" => "CreamiLab" })
+subtitle({ "en-US" => "Ninja Creami Recipe Builder" })
+
+# Screenshots directory
+screenshots_path "./fastlane/screenshots"
+
+# Metadata directory
+metadata_path "./fastlane/metadata"
+
+# Don't submit for review automatically — just upload assets
+submit_for_review false
+automatic_release false
+
+# Skip binary upload (we'll do that from Xcode)
+skip_binary_upload true
+
+# App Store info
+price_tier 0          # Free
+primary_category "FOOD_AND_DRINK"
+
+# Ratings config path (separate file for age rating questionnaire)
+app_rating_config_path "./fastlane/metadata/app_rating_config.json"

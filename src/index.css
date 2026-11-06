@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #F8F7F4;
+}
+
+body {
+  font-family: -apple-system, 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior: none;
+  color: #201D1B;
+}
+
+input, select, textarea {
+  font-family: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+}
+
+.scroll-ios {
+  -webkit-overflow-scrolling: touch;
+  overflow-y: auto;
+}
+
+/* Entrance animations */
+@keyframes slideInFromRight {
+  from { transform: translateX(24px); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+@keyframes slideInFromLeft {
+  from { transform: translateX(-24px); opacity: 0; }
+  to   { transform: translateX(0);     opacity: 1; }
+}
+@keyframes fadeUp {
+  from { transform: translateY(12px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.anim-slide-right { animation: slideInFromRight 0.28s cubic-bezier(0.32, 0.72, 0, 1) both; }
+.anim-slide-left  { animation: slideInFromLeft  0.28s cubic-bezier(0.32, 0.72, 0, 1) both; }
+.anim-fade-up     { animation: fadeUp  0.38s cubic-bezier(0.32, 0.72, 0, 1) both; }
+.anim-fade-in     { animation: fadeIn  0.22s ease both; }
+
+button { transition: transform 0.10s ease, opacity 0.10s ease; }
+button:active { transform: scale(0.96); }
+
+/* Field style */
+.field {
+  width: 100%;
+  background: #FFFFFF;
+  border: 1px solid #E4E0DB;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #201D1B;
+  transition: border-color 0.2s;
+}
+.field::placeholder { color: #A29D97; }
+.field:focus { border-color: #F26372; }
+
+.input-line {
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid #E4E0DB;
+  border-radius: 0;
+  padding-bottom: 10px;
+  width: 100%;
+  color: #201D1B;
+  font-size: 15px;
+  font-weight: 500;
+  transition: border-color 0.2s;
+}
+.input-line::placeholder { color: #A29D97; }
+.input-line:focus { border-bottom-color: #F26372; }
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Skeleton shimmer */
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #F1EFEB 25%, #E8E5E0 50%, #F1EFEB 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: 8px;
+}
