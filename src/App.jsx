@@ -25,6 +25,8 @@ export default function App() {
   const [preloadedIngredients, setPreloadedIngredients] = useState(null);
   const [fridgeItems, setFridgeItems]     = useState('');
   const [avoidItems, setAvoidItems]       = useState('');
+  const [dietaryPrefs, setDietaryPrefs]   = useState('');
+  const [defaultPintSize, setDefaultPintSize] = useState('standard');
 
   // Shared state
   const [history, setHistory]             = useState([]);
@@ -108,7 +110,17 @@ export default function App() {
       case 'library':
         return <LibraryScreen history={history} onLoad={handleLoadFromHistory} />;
       case 'profile':
-        return <ProfileScreen />;
+        return (
+          <ProfileScreen
+            avoidItems={avoidItems}
+            setAvoidItems={setAvoidItems}
+            dietaryPrefs={dietaryPrefs}
+            setDietaryPrefs={setDietaryPrefs}
+            defaultPintSize={defaultPintSize}
+            setDefaultPintSize={setDefaultPintSize}
+            onNavigateSetup={() => pushFlow('setup')}
+          />
+        );
       default:
         return null;
     }
@@ -149,6 +161,8 @@ export default function App() {
               preloadedIngredients={preloadedIngredients}
               fridgeItems={fridgeItems}
               avoidItems={avoidItems}
+              dietaryPrefs={dietaryPrefs}
+              defaultPintSize={defaultPintSize}
             />
           </div>
         )}

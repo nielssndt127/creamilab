@@ -1,17 +1,19 @@
 const API_KEY = import.meta.env.VITE_OPENAI_API_KEY;
 
-export async function generateRecipe(flavorInput, modes, { fridgeItems = '', avoidItems = '' } = {}) {
+export async function generateRecipe(flavorInput, modes, { fridgeItems = '', avoidItems = '', dietaryPrefs = '' } = {}) {
   const modeList = [...modes].join(', ');
 
   const fridgeLine = fridgeItems.trim()
     ? `\nPriority: try to use these ingredients the user already has: ${fridgeItems.trim()}.` : '';
   const avoidLine  = avoidItems.trim()
     ? `\nStrictly avoid these ingredients (allergies/preferences): ${avoidItems.trim()}.` : '';
+  const dietLine   = dietaryPrefs.trim()
+    ? `\nDietary preference: ${dietaryPrefs.trim()}.` : '';
 
   const prompt = `You are an expert Ninja Creami recipe developer. Generate a precise, creative recipe for a Ninja Creami based on this request.
 
 Flavor request: "${flavorInput}"
-Ninja Creami programs to optimise for: ${modeList}${fridgeLine}${avoidLine}
+Ninja Creami programs to optimise for: ${modeList}${fridgeLine}${avoidLine}${dietLine}
 
 Return ONLY a JSON object with this exact structure (no markdown, no explanation):
 {

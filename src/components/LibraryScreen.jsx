@@ -9,6 +9,10 @@ export default function LibraryScreen({ history, onLoad }) {
 
   const recipes = history.filter(r => {
     if (search && !r.flavor.toLowerCase().includes(search.toLowerCase())) return false;
+    if (filter === 'Recent') {
+      const daysSince = (Date.now() - new Date(r.savedAt).getTime()) / 86_400_000;
+      if (daysSince > 7) return false;
+    }
     return true;
   });
 

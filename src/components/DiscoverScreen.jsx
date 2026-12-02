@@ -37,6 +37,14 @@ const COLLECTIONS = [
   },
 ];
 
+const IDEA_PROMPTS = [
+  'Matcha Oreo ice cream',
+  'Salted caramel pretzel',
+  'Mango chili sorbet',
+  'Pistachio rose gelato',
+  'Brown butter banana',
+];
+
 function getGreeting() {
   const h = new Date().getHours();
   if (h < 12) return 'Good morning';
@@ -137,6 +145,7 @@ export default function DiscoverScreen({
   fridgeItems, setFridgeItems, avoidItems, setAvoidItems,
 }) {
   const inputRef = useRef(null);
+  const fridgeInputRef = useRef(null);
   const [showCustomise, setShowCustomise]   = useState(false);
   const [showGuide, setShowGuide]           = useState(true);
   const [guideDismissed, setGuideDismissed] = useState(false);
@@ -152,6 +161,16 @@ export default function DiscoverScreen({
   const pickFlavor = (name) => {
     setFlavorInput(name);
     setTimeout(() => onCreateRecipe(name), 60);
+  };
+
+  const pickIdea = () => {
+    const idea = IDEA_PROMPTS[Math.floor(Math.random() * IDEA_PROMPTS.length)];
+    pickFlavor(idea);
+  };
+
+  const openFromIngredients = () => {
+    setShowCustomise(true);
+    setTimeout(() => fridgeInputRef.current?.focus(), 60);
   };
 
   const hasCustomise = fridgeItems?.trim() || avoidItems?.trim();
@@ -215,29 +234,24 @@ export default function DiscoverScreen({
 
             {/* Shortcuts */}
             <div className="flex gap-2 mt-3 flex-wrap">
-              {[
-                { label: 'From an idea', placeholder: 'Matcha Oreo ice cream' },
-                { label: 'From ingredients', placeholder: '' },
-                { label: 'Customise', placeholder: '' },
-              ].map((s, i) => (
-                i === 2 ? (
-                  <button key={s.label}
-                    onClick={() => setShowCustomise(v => !v)}
-                    className="px-3 py-1.5 rounded-full text-[11px] font-medium active:scale-95 transition-all flex items-center gap-1"
-                    style={{
-                      backgroundColor: hasCustomise ? '#FCE8EB' : '#F1EFEB',
-                      color: hasCustomise ? '#F26372' : '#706B66',
-                      border: hasCustomise ? '1px solid #F9B9C0' : '1px solid transparent',
-                    }}>
-                    {hasCustomise ? '✓ Customised' : s.label}
-                  </button>
-                ) : (
-                  <button key={s.label} onClick={() => s.placeholder && pickFlavor(s.placeholder)}
-                    className="px-3 py-1.5 rounded-full text-[11px] font-medium bg-[#F1EFEB] text-[#706B66] active:scale-95">
-                    {s.label}
-                  </button>
-                )
-              ))}
+              <button onClick={pickIdea}
+                className="px-3 py-1.5 rounded-full text-[11px] font-medium bg-[#F1EFEB] text-[#706B66] active:scale-95">
+                From an idea
+              </button>
+              <button onClick={openFromIngredients}
+                className="px-3 py-1.5 rounded-full text-[11px] font-medium bg-[#F1EFEB] text-[#706B66] active:scale-95">
+                From ingredients
+              </button>
+              <button
+                onClick={() => setShowCustomise(v => !v)}
+                className="px-3 py-1.5 rounded-full text-[11px] font-medium active:scale-95 transition-all flex items-center gap-1"
+                style={{
+                  backgroundColor: hasCustomise ? '#FCE8EB' : '#F1EFEB',
+                  color: hasCustomise ? '#F26372' : '#706B66',
+                  border: hasCustomise ? '1px solid #F9B9C0' : '1px solid transparent',
+                }}>
+                {hasCustomise ? '✓ Customised' : 'Customise'}
+              </button>
             </div>
 
             {/* Customise panel */}
@@ -245,7 +259,7 @@ export default function DiscoverScreen({
               <div className="mt-3 pt-3 border-t border-[#F1EFEB] anim-fade-up flex flex-col gap-2">
                 <div>
                   <label className="text-[10px] font-semibold text-[#A29D97] uppercase tracking-wide block mb-1">I have in my fridge</label>
-                  <input type="text" value={fridgeItems} onChange={e => setFridgeItems(e.target.value)}
+                  <input type="text" ref={fridgeInputRef} value={fridgeItems} onChange={e => setFridgeItems(e.target.value)}
                     placeholder="oat milk, Greek yogurt, frozen mango…"
                     className="w-full bg-[#F8F7F4] rounded-xl px-3 py-2 text-[13px] text-[#201D1B] placeholder:text-[#C5C0BB] border border-[#E4E0DB] outline-none" />
                 </div>

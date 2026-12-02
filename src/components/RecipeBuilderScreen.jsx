@@ -57,7 +57,8 @@ function LoadingSkeleton({ flavor, family }) {
 
 export default function RecipeBuilderScreen({
   flavorInput, selectedModes, onBack, onSave, history, onLoadFromHistory,
-  preloadedIngredients, fridgeItems = '', avoidItems = '',
+  preloadedIngredients, fridgeItems = '', avoidItems = '', dietaryPrefs = '',
+  defaultPintSize = 'standard',
 }) {
   const hasPreload = !!preloadedIngredients;
   const family     = detectFamily(flavorInput);
@@ -66,7 +67,7 @@ export default function RecipeBuilderScreen({
   const [error, setError]                 = useState(null);
   const [tip, setTip]                     = useState(null);
   const [ingredients, setIngs]            = useState(() => preloadedIngredients || getDefaultIngredients());
-  const [pintSize, setPintSize]           = useState('standard');
+  const [pintSize, setPintSize]           = useState(defaultPintSize);
   const [editMode, setEditMode]           = useState(false);
   const [addOpen, setAddOpen]             = useState(false);
   const [newIng, setNewIng]               = useState({ name: '', volume: '', unit: 'ml', category: 'liquid' });
@@ -84,7 +85,7 @@ export default function RecipeBuilderScreen({
 
   const doGenerate = () => {
     setLoading(true); setError(null);
-    generateRecipe(flavorInput, selectedModes, { fridgeItems, avoidItems })
+    generateRecipe(flavorInput, selectedModes, { fridgeItems, avoidItems, dietaryPrefs })
       .then(({ ingredients: ings, tip: t }) => { setIngs(ings); setTip(t); setLoading(false); })
       .catch(err => { setError(err.message); setLoading(false); });
   };
@@ -95,7 +96,7 @@ export default function RecipeBuilderScreen({
 
   const handleRemix = (option) => {
     setRemixOpen(false); setRemixLoading(true);
-    generateRecipe(`${flavorInput} — ${option.prompt}`, selectedModes, { fridgeItems, avoidItems })
+    generateRecipe(`${flavorInput} — ${option.prompt}`, selectedModes, { fridgeItems, avoidItems, dietaryPrefs })
       .then(({ ingredients: ings, tip: t }) => { setIngs(ings); setTip(t); setRemixLoading(false); })
       .catch(err => { setError(err.message); setRemixLoading(false); });
   };
