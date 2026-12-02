@@ -260,7 +260,7 @@ export default function RecipeBuilderScreen({
           {error && (
             <div className="mb-4 px-4 py-4 rounded-2xl bg-[#FEF2F2] border border-[#FECACA]">
               <p className="text-[13px] font-semibold text-[#D95061]">Couldn't finish this recipe</p>
-              <p className="text-[12px] text-[#706B66] mt-1">Check your connection and try again.</p>
+              <p className="text-[12px] text-[#706B66] mt-1">{error || 'Check your connection and try again.'}</p>
               <button onClick={doGenerate} className="mt-2 text-[12px] font-semibold text-[#F26372] active:opacity-60">Try again →</button>
             </div>
           )}

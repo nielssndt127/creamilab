@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "creamilab-ai-proxy",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-18",
+  "observability": { "enabled": true },
+  "ratelimits": [
+    {
+      "name": "RATE_LIMITER",
+      // Arbitrary per-account namespace id — only needs to be unique to this binding.
+      "namespace_id": "1001",
+      "simple": { "limit": 20, "period": 60 }
+    }
+  ]
+}
