@@ -30,8 +30,9 @@ export function getReadyStatus(pint) {
 
 export function formatTimeLeft(hoursLeft) {
   if (hoursLeft <= 0) return 'Ready!';
-  const h = Math.floor(hoursLeft);
-  const m = Math.round((hoursLeft - h) * 60);
+  let h = Math.floor(hoursLeft);
+  let m = Math.round((hoursLeft - h) * 60);
+  if (m === 60) { h += 1; m = 0; }
   if (h === 0) return `${m}m left`;
   if (m === 0) return `${h}h left`;
   return `${h}h ${m}m left`;

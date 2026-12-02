@@ -27,6 +27,12 @@ export default function App() {
   const [avoidItems, setAvoidItems]       = useState('');
   const [dietaryPrefs, setDietaryPrefs]   = useState('');
   const [defaultPintSize, setDefaultPintSize] = useState('standard');
+  // Bumped whenever a (new or historical) recipe enters the builder, forcing a
+  // clean remount so stale ingredients/pint-size state never carries over.
+  const [recipeKey, setRecipeKey]         = useState(0);
+  // Whether the current recipe-builder session was entered via Library/history
+  // rather than the mode-select flow — changes what "back" should do.
+  const [cameFromHistory, setCameFromHistory] = useState(false);
 
   // Shared state
   const [history, setHistory]             = useState([]);
@@ -43,7 +49,7 @@ export default function App() {
 
   const popFlow = () => {
     setAnimClass('anim-slide-left');
-    if (flowScreen === 'recipe-builder') {
+    if (flowScreen === 'recipe-builder' && !cameFromHistory) {
       setFlowScreen('mode-select');
     } else {
       setFlowScreen(null);
@@ -63,7 +69,11 @@ export default function App() {
   };
 
   // Generation is free & unlimited — go straight to the builder.
-  const handleGoToRecipe = () => pushFlow('recipe-builder');
+  const handleGoToRecipe = () => {
+    setCameFromHistory(false);
+    setRecipeKey(k => k + 1);
+    pushFlow('recipe-builder');
+  };
 
   const handleSave = (recipe) => setHistory(saveRecipe(recipe));
 
@@ -73,6 +83,8 @@ export default function App() {
     setSelectedModes(new Set(recipe.modes || ['ice-cream']));
     setPreloadedIngredients(recipe.ingredients || null);
     setActiveTab('library');
+    setCameFromHistory(true);
+    setRecipeKey(k => k + 1);
     pushFlow('recipe-builder');
   };
 
@@ -150,7 +162,7 @@ export default function App() {
         )}
 
         {flowScreen === 'recipe-builder' && (
-          <div key="recipe-builder" className={animClass}>
+          <div key={`recipe-builder-${recipeKey}`} className={animClass}>
             <RecipeBuilderScreen
               flavorInput={flavorInput}
               selectedModes={selectedModes}

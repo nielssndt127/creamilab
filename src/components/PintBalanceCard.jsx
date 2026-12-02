@@ -36,10 +36,15 @@ export default function PintBalanceCard({ ingredients, pintSize, onPintSizeChang
 
   return (
     <div className="bg-white rounded-2xl overflow-hidden" style={{ border: '1px solid #E4E0DB' }}>
-      {/* Compact header */}
-      <button
+      {/* Compact header — div, not button: it contains its own nested
+          size-picker button, and nested <button>s are invalid HTML that
+          some engines (incl. iOS WebKit) handle unreliably for taps. */}
+      <div
+        role="button"
+        tabIndex={0}
         onClick={() => setExpanded(e => !e)}
-        className="w-full px-4 py-4 flex items-center gap-3 active:bg-[#F8F7F4]"
+        onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setExpanded(ex => !ex); } }}
+        className="w-full px-4 py-4 flex items-center gap-3 active:bg-[#F8F7F4] cursor-pointer"
       >
         <div className="flex-1 text-left">
           <div className="flex items-center gap-2 mb-0.5">
@@ -58,7 +63,7 @@ export default function PintBalanceCard({ ingredients, pintSize, onPintSizeChang
           style={{ transform: expanded ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }}>
           <path d="M6 9l6 6 6-6"/>
         </svg>
-      </button>
+      </div>
 
       {/* Capacity bar */}
       <div className="px-4 pb-3">
